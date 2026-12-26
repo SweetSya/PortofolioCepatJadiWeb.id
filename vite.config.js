@@ -7,18 +7,22 @@ function prefixPublicAssets(base) {
   const normalizedBase = base.endsWith('/') ? base : `${base}/`
   return {
     name: 'prefix-public-assets',
-    enforce: 'pre',
-    transform(code, id) {
+    renderChunk(code) {
       if (normalizedBase === '/') return null
-      if (!id.includes('/src/') || !/\.(vue|js|ts|css)(\?.*)?$/.test(id)) return null
       if (!code.includes('/images/') && !code.includes('/videos/') && !code.includes('/brochures/')) {
         return null
       }
-      return code.replace(/(["'])\/(images|videos|brochures)\//g, `$1${normalizedBase}$2/`)
+      return {
+        code: code.replace(/(["'])\/(images|videos|brochures)\//g, `$1${normalizedBase}$2/`),
+        map: null,
+      }
     },
-    transformIndexHtml(html) {
-      if (normalizedBase === '/') return html
-      return html.replace(/(["'])\/(images|videos|brochures)\//g, `$1${normalizedBase}$2/`)
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        if (normalizedBase === '/') return html
+        return html.replace(/(["'])\/(images|videos|brochures)\//g, `$1${normalizedBase}$2/`)
+      },
     },
   }
 }
@@ -28,7 +32,7 @@ export default defineConfig(({ command }) => {
 
   return {
     base,
-    plugins: [prefixPublicAssets(base), vue(), tailwindcss()],
+    plugins: [vue(), tailwindcss(), prefixPublicAssets(base)],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
