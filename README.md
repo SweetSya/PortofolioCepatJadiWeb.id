@@ -38,48 +38,64 @@ Setiap folder portofolio yang di-publish **wajib** memenuhi 3 standar berikut:
 ### A. Minimal SEO di `index.html`
 - `<title>`, `<meta name="description">`, `<meta name="keywords">`, `<meta name="robots" content="index, follow" />`, `<meta name="author" content="CepatJadiWeb.id" />`, `<meta name="theme-color">`, `<link rel="icon">`, serta Open Graph (`og:type`, `og:locale`, `og:title`, `og:description`, `og:image`) dan `twitter:card`.
 
-### B. Logo Bulat **CJW** di Kiri Bawah (`FloatingCjwBadge.vue`)
+### B. Dummy Kontak & Logo Bulat **CJW** + Disclaimer Kiri Bawah (`FloatingCjwBadge.vue`)
+- Gunakan nomor telepon/WhatsApp dummy resmi portofolio: **`0800-0000-0000`** (`628000000000`) pada semua halaman & konfigurasi.
 - Simpan aset logo di `public/images/logo-cjw.svg`.
-- Komponen `src/components/layout/FloatingCjwBadge.vue` berbentuk lingkaran mengambang di kiri bawah (`fixed left-5 bottom-5 z-40`), klik membuka `https://cepatjadiweb.id`:
+- Pasang `<FloatingCjwBadge />` **di luar wrapper utama** pada `src/layouts/DefaultLayout.vue`.
+- Di kiri bawah (`fixed left-4 bottom-4 sm:left-5 sm:bottom-5 z-40`), logo bulat **CJW** tersusun vertikal di atas kartu disclaimer (*shift ke atas* saat disclaimer terbuka) agar rapi di mobile maupun desktop. Ketika tombol **`X`** pada disclaimer ditekan, kartu disclaimer tertutup dan logo bulat **CJW** otomatis turun kembali ke sudut kiri bawah.
 
 ```vue
+<script setup>
+import { ref } from 'vue'
+import { X } from 'lucide-vue-next'
+
+const showDisclaimer = ref(true)
+</script>
+
 <template>
-  <a
-    href="https://cepatjadiweb.id"
-    target="_blank"
-    rel="noopener noreferrer"
-    title="CepatJadiWeb.id"
-    aria-label="Kunjungi CepatJadiWeb.id"
-    class="fixed left-5 bottom-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-white p-1.5 shadow-[0_10px_28px_rgba(17,19,23,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 sm:h-[52px] sm:w-[52px]"
-  >
-    <img src="/images/logo-cjw.svg" alt="CJW — CepatJadiWeb" class="h-full w-full object-contain" />
-  </a>
-</template>
-```
-
-### C. Badge Tulisan & Disclaimer Tengah Bawah — Di Luar Wrapper Utama (`DefaultLayout.vue`)
-- Letakkan badge `Portofolio of CepatJadiWeb.id` beserta disclaimer umum di **`src/layouts/DefaultLayout.vue`** pada posisi **di luar wrapper utama** (`<div class="flex min-h-screen ...">`), mengambang rapi di tengah bawah (`fixed bottom-3 left-1/2 -translate-x-1/2 z-40`):
-
-```vue
-  <!-- Di luar wrapper utama <div class="flex min-h-screen ..."> -->
-  <div
-    class="fixed bottom-3 left-1/2 z-40 flex w-max max-w-[calc(100vw-136px)] -translate-x-1/2 flex-col items-center gap-0.5 rounded-[14px] border border-black/10 bg-white/95 px-3.5 py-1.5 text-center shadow-[0_8px_24px_rgba(13,14,16,0.12)] sm:max-w-[540px]"
-  >
+  <div class="fixed left-4 bottom-4 z-40 flex flex-col items-start gap-2.5 sm:left-5 sm:bottom-5">
     <a
       href="https://cepatjadiweb.id"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Portofolio of CepatJadiWeb.id"
-      class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#4A4F57] hover:text-[#0D0E10] transition-colors"
+      title="CepatJadiWeb.id"
+      aria-label="Kunjungi CepatJadiWeb.id"
+      class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-white p-1.5 shadow-[0_10px_28px_rgba(17,19,23,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 sm:h-[52px] sm:w-[52px]"
     >
-      <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B47843]" aria-hidden="true" />
-      <span>Portofolio of <strong class="font-semibold text-[#0D0E10]">CepatJadiWeb.id</strong></span>
+      <img src="/images/logo-cjw.svg" alt="CJW — CepatJadiWeb" class="h-full w-full object-contain" />
     </a>
-    <p class="text-[9.5px] leading-snug text-[#6B7280] sm:text-[10px]">
-      Disclaimer: Situs ini merupakan demo portofolio. Seluruh konten, data, dan harga bersifat
-      simulasi serta tidak terafiliasi dengan pihak resmi mana pun.
-    </p>
+
+    <Transition name="fade">
+      <div
+        v-if="showDisclaimer"
+        class="relative w-[min(280px,calc(100vw-112px))] rounded-[14px] border border-black/10 bg-white/95 p-3 pr-8 text-left shadow-[0_10px_28px_rgba(13,14,16,0.16)] sm:w-[320px]"
+      >
+        <button
+          type="button"
+          aria-label="Tutup disclaimer"
+          class="absolute right-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full text-[#6B7280] hover:bg-black/5 hover:text-[#111317] cursor-pointer"
+          @click="showDisclaimer = false"
+        >
+          <X :size="14" :stroke-width="2" />
+        </button>
+
+        <a
+          href="https://cepatjadiweb.id"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#4A4F57] hover:text-[#111317]"
+        >
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B47843]" aria-hidden="true" />
+          <span>Portofolio of <strong class="font-semibold text-[#111317]">CepatJadiWeb.id</strong></span>
+        </a>
+        <p class="mt-1 text-[10px] leading-snug text-[#6B7280]">
+          Disclaimer: Situs ini merupakan demo portofolio. Seluruh konten, data, dan harga bersifat
+          simulasi serta tidak terafiliasi dengan pihak resmi mana pun.
+        </p>
+      </div>
+    </Transition>
   </div>
+</template>
 ```
 
 ---
