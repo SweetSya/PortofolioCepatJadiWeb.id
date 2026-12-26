@@ -9,30 +9,74 @@ portofolio/{nama-folder}
 
 ### Konsep Alur Kerja (Source di GitHub → Hasil Build di Hostinger)
 1. **GitHub (`portofolio/{nama-folder}`):** Hanya menyimpan **source code** (`src/`, `public/`, `index.html`, `package.json`, `.github/workflows/deploy.yml`). Folder `node_modules/` dan `dist/` diabaikan melalui `.gitignore`.
-2. **GitHub Actions:** Setiap kali ada `git push` ke branch `portofolio/{nama-folder}`, workflow otomatis menjalankan `npm ci && npm run build`.
-3. **Hostinger (`cjw.web.id`):** Hanya **isi folder hasil build (`dist/`)** yang dikirim via SSH (`rsync`) ke direktori publik:
+2. **GitHub Actions:** Setiap kali ada `git push` ke branch `portofolio/{nama-folder}`, workflow otomatis menjalankan `npm ci || npm install` lalu `npm run build`.
+3. **Hostinger (Subdomain `https://{nama-folder}.cjw.web.id/`):** Hanya **isi folder hasil build (`dist/`)** yang dikirim via SSH (`rsync`) ke document root subdomain:
    ```text
-   domains/cjw.web.id/public_html/{nama-folder}/
+   ~/domains/cjw.web.id/public_html/{nama-folder}/
    ```
-   *(Di Hostinger SSH, path relatif dari home user `~` setara dengan `/home/<SSH_USERNAME>/domains/cjw.web.id/public_html/{nama-folder}/`, atau dapat disesuaikan jika struktur server memakai path absolut lain.)*
 
 Branch `main` hanya menyimpan dokumen panduan ini (`README.md`).
 
 ---
 
-## Daftar Branch Portofolio & Target URL
+## Daftar Branch Portofolio & Subdomain Live
 
-| Folder Lokal | Branch GitHub | Target Folder Hostinger | URL Live |
+| Folder Lokal | Branch GitHub | Target Folder Hostinger | URL Subdomain Live |
 |---|---|---|---|
 | `main` | `main` | *(Dokumentasi saja)* | — |
-| `dealer-jaecoo` | `portofolio/dealer-jaecoo` | `domains/cjw.web.id/public_html/dealer-jaecoo/` | `https://cjw.web.id/dealer-jaecoo/` |
-| `dealer-byd` | `portofolio/dealer-byd` | `domains/cjw.web.id/public_html/dealer-byd/` | `https://cjw.web.id/dealer-byd/` |
-| `dealer-bmw` | `portofolio/dealer-bmw` | `domains/cjw.web.id/public_html/dealer-bmw/` | `https://cjw.web.id/dealer-bmw/` |
-| `dealer-suzuki` | `portofolio/dealer-suzuki` | `domains/cjw.web.id/public_html/dealer-suzuki/` | `https://cjw.web.id/dealer-suzuki/` |
+| `dealer-jaecoo` | `portofolio/dealer-jaecoo` | `domains/cjw.web.id/public_html/dealer-jaecoo/` | `https://dealer-jaecoo.cjw.web.id/` |
+| `dealer-byd` | `portofolio/dealer-byd` | `domains/cjw.web.id/public_html/dealer-byd/` | `https://dealer-byd.cjw.web.id/` |
+| `dealer-bmw` | `portofolio/dealer-bmw` | `domains/cjw.web.id/public_html/dealer-bmw/` | `https://dealer-bmw.cjw.web.id/` |
+| `dealer-suzuki` | `portofolio/dealer-suzuki` | `domains/cjw.web.id/public_html/dealer-suzuki/` | `https://dealer-suzuki.cjw.web.id/` |
 
 ---
 
-## 1. Repository Secrets yang Dibutuhkan di GitHub
+## 1. Standar Wajib Setiap Portofolio CepatJadiWeb.id
+
+Setiap folder portofolio yang di-publish **wajib** memenuhi 3 standar berikut:
+
+### A. Minimal SEO di `index.html`
+- `<title>`, `<meta name="description">`, `<meta name="keywords">`, `<meta name="robots" content="index, follow" />`, `<meta name="author" content="CepatJadiWeb.id" />`, `<meta name="theme-color">`, `<link rel="icon">`, serta Open Graph (`og:type`, `og:locale`, `og:title`, `og:description`, `og:image`) dan `twitter:card`.
+
+### B. Logo Bulat **CJW** di Kiri Bawah (`FloatingCjwBadge.vue`)
+- Simpan aset logo di `public/images/logo-cjw.svg`.
+- Komponen `src/components/layout/FloatingCjwBadge.vue` berbentuk lingkaran mengambang di kiri bawah (`fixed left-5 bottom-5 z-40`), klik membuka `https://cepatjadiweb.id`:
+
+```vue
+<template>
+  <a
+    href="https://cepatjadiweb.id"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="CepatJadiWeb.id"
+    aria-label="Kunjungi CepatJadiWeb.id"
+    class="fixed left-5 bottom-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-white p-1.5 shadow-[0_10px_28px_rgba(17,19,23,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 sm:h-[52px] sm:w-[52px]"
+  >
+    <img src="/images/logo-cjw.svg" alt="CJW — CepatJadiWeb" class="h-full w-full object-contain" />
+  </a>
+</template>
+```
+
+### C. Badge Tulisan Tengah Bawah — Di Luar Wrapper Utama (`DefaultLayout.vue`)
+- Letakkan badge `Portofolio of CepatJadiWeb.id` di **`src/layouts/DefaultLayout.vue`** pada posisi **di luar wrapper utama** (`<div class="flex min-h-screen ...">`), mengambang rapi di tengah bawah (`fixed bottom-5 left-1/2 -translate-x-1/2 z-40`), klik menuju `https://cepatjadiweb.id`:
+
+```vue
+  <!-- Di luar wrapper utama <div class="flex min-h-screen ..."> -->
+  <a
+    href="https://cepatjadiweb.id"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Portofolio of CepatJadiWeb.id"
+    class="fixed bottom-5 left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-black/10 bg-white/95 px-3.5 py-1.5 text-[11px] font-medium text-[#4A4F57] shadow-[0_8px_24px_rgba(13,14,16,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:border-black/25 hover:text-[#0D0E10]"
+  >
+    <span class="h-1.5 w-1.5 rounded-full bg-[#B47843]" aria-hidden="true" />
+    <span>Portofolio of <strong class="font-semibold text-[#0D0E10]">CepatJadiWeb.id</strong></span>
+  </a>
+```
+
+---
+
+## 2. Repository Secrets yang Dibutuhkan di GitHub
 
 Pastikan 4 **Repository Secrets** berikut sudah terpasang di *Settings → Secrets and variables → Actions*:
 
@@ -45,7 +89,7 @@ Pastikan 4 **Repository Secrets** berikut sudah terpasang di *Settings → Secre
 
 ---
 
-## 2. Template Workflow GitHub Actions (`.github/workflows/deploy.yml`)
+## 3. Template Workflow GitHub Actions (`.github/workflows/deploy.yml`)
 
 Buat file `.github/workflows/deploy.yml` di **masing-masing folder portofolio**, lalu ganti `{nama-folder}` sesuai nama foldernya (misal `dealer-bmw`):
 
@@ -74,20 +118,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Install dependencies
         run: npm ci || npm install
 
       - name: Build production bundle
-        env:
-          VITE_BASE_PATH: /${{ env.FOLDER_NAME }}/
         run: npm run build
 
       - name: Setup SSH key
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -p "${{ secrets.SSH_PORT }}" -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
 
@@ -105,71 +146,46 @@ jobs:
             "${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:~/${{ env.REMOTE_BASE_DIR }}/${{ env.FOLDER_NAME }}/"
 ```
 
-> **Catatan:**
-> - Flag `--delete` pada `rsync` memastikan file lama yang sudah tidak terpakai ikut dibersihkan, dan **hanya** menarget subfolder `~/${REMOTE_BASE_DIR}/{nama-folder}/` sehingga tidak mengganggu folder portofolio lain di `public_html`.
-> - Jika struktur direktori SSH Anda berada di path absolut khusus (bukan relatif terhadap `~`), cukup ubah nilai `REMOTE_BASE_DIR` pada bagian `env:`.
-
 ---
 
-## 3. Penyesuaian Wajib Subpath (`cjw.web.id/{nama-folder}/`)
+## 4. Konfigurasi Wajib Subdomain Root di Hostinger
 
-Karena setiap aplikasi Vue 3 + Vue Router diakses lewat subpath `/dealer-.../` (bukan root domain `/`), setiap folder portofolio perlu 3 penyesuaian kecil berikut sebelum di-push:
+Karena setiap folder di-pointing ke **subdomain root** (`https://{nama-folder}.cjw.web.id/`):
 
-### A. `vite.config.js` (Base Path Subfolder)
-```js
-export default defineConfig({
-  base: process.env.VITE_BASE_PATH || '/{nama-folder}/',
-  // ...plugins & alias
-})
-```
-
-### B. `src/router/index.js` (Vue Router History Base)
-```js
-const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes,
-  // ...
-})
-```
-
-### C. `public/.htaccess` (SPA Routing Fallback di Hostinger / LiteSpeed)
-Agar halaman seperti `https://cjw.web.id/{nama-folder}/models` tidak error `404` saat di-refresh, tambahkan file `public/.htaccess` (otomatis ikut tersalin ke `dist/` saat `npm run build`):
+1. **`vite.config.js`**: Gunakan `base: '/'` (jangan pakai `/nama-folder/` agar `/assets/...` dan `/images/...` tidak 404 di subdomain).
+2. **`public/.htaccess`**: Tambahkan file berikut di setiap folder agar refresh pada halaman Vue Router (seperti `/models`, `/pricelist`, `/promo`) tidak error `404`:
 
 ```apache
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /{nama-folder}/
+  RewriteBase /
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /{nama-folder}/index.html [L]
+  RewriteRule . /index.html [L]
 </IfModule>
 ```
 
-### D. Path Aset di `public/images/...`
-Gunakan path relatif terhadap `BASE_URL` (atau helper `assetUrl('/images/...')`) agar gambar dan logo tetap termuat sempurna di subpath `https://cjw.web.id/{nama-folder}/images/...`.
-
 ---
 
-## 4. Perintah Push Git
+## 5. Perintah Push Git
 
 ### A. Push Update `main/README.md`
 ```bash
-cd /Users/sultanherrysan/Documents/dev/saas/custom-templates/main
-git add README.md
-git commit -m "docs: update portofolio branch & Hostinger SSH deploy guide"
+cd /Users/sultanherrysan/Documents/dev/saas/custom-templates/main && \
+git add README.md && \
+git commit -m "docs: add CJW badge standards & subdomain deploy guide" && \
 git push origin main
 ```
 
 ### B. Push Satu Folder Portofolio ke Branch `portofolio/{nama-folder}`
 ```bash
-cd /Users/sultanherrysan/Documents/dev/saas/custom-templates/{nama-folder}
-
-git init
-git checkout -B portofolio/{nama-folder}
-git add .
-git commit -m "feat: add portofolio/{nama-folder} with Hostinger deploy workflow"
-git remote add origin https://github.com/SweetSya/PortofolioCepatJadiWeb.id.git 2>/dev/null || git remote set-url origin https://github.com/SweetSya/PortofolioCepatJadiWeb.id.git
+cd /Users/sultanherrysan/Documents/dev/saas/custom-templates/{nama-folder} && \
+git init && \
+git checkout -B portofolio/{nama-folder} && \
+git add . && \
+git commit -m "feat: publish portofolio/{nama-folder}" && \
+(git remote add origin https://github.com/SweetSya/PortofolioCepatJadiWeb.id.git 2>/dev/null || git remote set-url origin https://github.com/SweetSya/PortofolioCepatJadiWeb.id.git) && \
 git push -u origin portofolio/{nama-folder}
 ```
 
