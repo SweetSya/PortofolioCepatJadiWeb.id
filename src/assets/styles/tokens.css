@@ -1,0 +1,50 @@
+:root {
+  /* Bavarian Precision Editorial — BMW Blue & Pure White (DESIGN.md) */
+  --color-bg-canvas: #ffffff;
+  --color-surface-soft: #f6f7f9;
+  --color-surface-card-image: #f4f6f9;
+  --color-surface-dark: #111317;
+  --color-surface-dark-panel: #181b20;
+  --color-surface-dark-input: #22262d;
+
+  --color-border-hairline: #e5e7eb;
+  --color-border-strong: #d1d5db;
+  --color-border-dark: #2a2f38;
+
+  --color-ink-primary: #111317;
+  --color-ink-secondary: #4b5563;
+  --color-ink-muted: #9ca3af;
+
+  /* Signature BMW Blue */
+  --color-bmw-blue: #1c69d4;
+  --color-bmw-blue-hover: #1452a8;
+  --color-bmw-blue-deep: #0b3b82;
+  --color-bmw-blue-tint: #eff6ff;
+  --color-bmw-blue-border: #bfdbfe;
+
+  --color-bmw-m-red: #d91e2a;
+  --color-status-ready: #15803d;
+  --color-status-ready-tint: #f0fdf4;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-card: 0 14px 34px rgba(17, 19, 23, 0.08);
+  --shadow-floating: 0 20px 50px rgba(17, 19, 23, 0.12);
+  --shadow-modal: 0 24px 64px rgba(17, 19, 23, 0.24);
+
+  /* Motion */
+  --ease-bavarian: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 260ms;
+}
