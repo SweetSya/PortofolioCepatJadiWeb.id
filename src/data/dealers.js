@@ -1,0 +1,32 @@
+export const dealers = [
+  {
+    id: 'sby-gubeng',
+    name: 'JAECOO Surabaya — Gubeng (Flagship)',
+    city: 'Surabaya',
+    services: ['Sales', 'Test Drive', 'Consultation'],
+    address: 'Jl. Sulawesi No. 33–37, Gubeng, Kec. Gubeng, Kota Surabaya, Jawa Timur 60281',
+    phone: '0813 5945 5511',
+    hours: 'Senin – Sabtu: 08.30 – 17.00 | Minggu: 09.00 – 15.00',
+    mapsUrl: 'https://maps.google.com/?q=Jl.+Sulawesi+No.+33-37+Gubeng+Surabaya',
+  },
+  {
+    id: 'sby-jemursari',
+    name: 'JAECOO Surabaya — Jemursari (3S + BP)',
+    city: 'Surabaya',
+    services: ['Sales', 'Service', 'Spare Part', 'Body & Paint'],
+    address: 'Jl. Raya Jemursari No. 213, Sidosermo, Kec. Wonocolo, Kota Surabaya, Jawa Timur 60239',
+    phone: '0813 5945 5511',
+    hours: 'Senin – Sabtu: 08.30 – 17.00',
+    mapsUrl: 'https://maps.google.com/?q=Jl.+Raya+Jemursari+No.+213+Surabaya',
+  },
+  {
+    id: 'sby-kenjeran',
+    name: 'JAECOO Surabaya — Kenjeran (3S)',
+    city: 'Surabaya',
+    services: ['Sales', 'Service', 'Spare Part'],
+    address: 'Jl. Kenjeran No. 436, Gading, Kec. Tambaksari, Kota Surabaya, Jawa Timur 60134',
+    phone: '0813 5945 5511',
+    hours: 'Senin – Sabtu: 08.30 – 17.00',
+    mapsUrl: 'https://maps.google.com/?q=Jl.+Kenjeran+No.+436+Surabaya',
+  },
+]

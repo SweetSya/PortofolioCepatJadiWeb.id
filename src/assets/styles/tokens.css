@@ -1,0 +1,47 @@
+:root {
+  /* Colors — Airy Horizon Luxury (DESIGN.md) */
+  --color-ink-obsidian: #0d0e10;
+  --color-ink-obsidian-hover: #23262b;
+  --color-ink-body: #525866;
+  --color-ink-muted: #667085;
+
+  --color-surface-pure: #ffffff;
+  --color-surface-soft: #f5f6f8;
+  --color-surface-input: #f2f4f7;
+  --color-surface-chip-active: #eceef2;
+
+  --color-horizon-deep: #6f8aa8;
+  --color-horizon-mid: #96afc7;
+  --color-horizon-mist: #d5dfea;
+
+  --color-border-subtle: #e6e8ec;
+  --color-border-glass: rgba(255, 255, 255, 0.28);
+  --color-glass-control: rgba(15, 23, 42, 0.22);
+
+  --color-status-ev: #1f6f5b;
+  --color-status-hybrid: #2b547e;
+  --color-status-promo: #b45309;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-hover: 0 12px 30px rgba(13, 14, 16, 0.06);
+  --shadow-floating: 0 20px 50px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-modal: 0 28px 70px rgba(13, 14, 16, 0.18);
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 280ms;
+  --duration-slow: 360ms;
+}
