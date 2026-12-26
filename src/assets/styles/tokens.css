@@ -1,0 +1,42 @@
+:root {
+  /* Brand Palette — Suzuki Cobalt Blue + Emblem Red (Sparingly) */
+  --color-suzuki-blue: #0b56cc;
+  --color-suzuki-blue-deep: #00358e;
+  --color-suzuki-blue-footer: #0d4fb8;
+  --color-suzuki-blue-tint: #ecf3ff;
+  --color-suzuki-red: #e30613;
+  --color-suzuki-red-tint: #fef2f2;
+
+  /* Swiss Studio Surfaces */
+  --color-studio-canvas: #f2f4f7;
+  --color-studio-silver: #e5e8ee;
+  --color-surface-white: #ffffff;
+  --color-surface-charcoal: #1b1e23;
+  --color-surface-charcoal-elevated: #242830;
+
+  /* Typography Ink */
+  --color-ink-primary: #14171c;
+  --color-ink-secondary: #4f5663;
+  --color-ink-muted: #8c93a0;
+
+  /* Borders & Dividers */
+  --color-border-hairline: #d8dde6;
+  --color-border-dark: #2e333d;
+  --color-status-ready: #15803d;
+
+  /* Typography Families */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-med: 320ms;
+}

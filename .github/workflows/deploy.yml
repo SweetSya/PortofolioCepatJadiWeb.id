@@ -1,0 +1,50 @@
+name: Build & Deploy dealer-suzuki to Hostinger
+
+on:
+  push:
+    branches:
+      - portofolio/dealer-suzuki
+  workflow_dispatch:
+
+env:
+  FOLDER_NAME: dealer-suzuki
+  REMOTE_BASE_DIR: domains/cjw.web.id/public_html
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Setup SSH key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -p "${{ secrets.SSH_PORT }}" -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Prepare target directory on Hostinger
+        run: |
+          ssh -p "${{ secrets.SSH_PORT }}" \
+            "${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}" \
+            "mkdir -p ~/${{ env.REMOTE_BASE_DIR }}/${{ env.FOLDER_NAME }}"
+
+      - name: Sync dist/ (public build only) to Hostinger
+        run: |
+          rsync -avz --delete \
+            -e "ssh -p ${{ secrets.SSH_PORT }}" \
+            dist/ \
+            "${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:~/${{ env.REMOTE_BASE_DIR }}/${{ env.FOLDER_NAME }}/"

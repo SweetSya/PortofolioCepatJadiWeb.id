@@ -1,0 +1,311 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink-primary);
+    background-color: var(--color-studio-canvas);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    caret-color: var(--color-suzuki-blue);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--color-studio-canvas);
+    color: var(--color-ink-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-suzuki-blue);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-suzuki-blue);
+    outline-offset: 2px;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-studio-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5cdd9;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9aa4b5;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Layout Containers */
+.container-suzuki {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+.section-space {
+  padding-block: clamp(64px, 6.5vw, 104px);
+}
+
+/* Signature Swiss Studio Vertical Tick-Bar Dividers */
+.tick-divider-light {
+  height: 10px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(20, 23, 28, 0.14) 0,
+    rgba(20, 23, 28, 0.14) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+}
+
+.tick-divider-dark {
+  height: 10px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.16) 0,
+    rgba(255, 255, 255, 0.16) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+}
+
+/* Typography Helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.type-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+.type-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.4vw, 2.95rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.type-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Swiss Studio Pill Buttons */
+.btn-suzuki-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-suzuki-blue);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-studio),
+    transform var(--duration-fast) var(--ease-studio);
+}
+
+.btn-suzuki-blue:hover {
+  background-color: var(--color-suzuki-blue-deep);
+  transform: translateY(-1px);
+}
+
+.btn-suzuki-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-surface-charcoal);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-studio),
+    transform var(--duration-fast) var(--ease-studio);
+}
+
+.btn-suzuki-dark:hover {
+  background-color: #2b303a;
+  transform: translateY(-1px);
+}
+
+.btn-suzuki-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: var(--color-ink-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-hairline);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-studio),
+    color var(--duration-fast) var(--ease-studio),
+    background-color var(--duration-fast) var(--ease-studio);
+}
+
+.btn-suzuki-outline:hover {
+  border-color: var(--color-suzuki-blue);
+  color: var(--color-suzuki-blue);
+  background-color: var(--color-suzuki-blue-tint);
+}
+
+/* Signature White Pill with Circular Cobalt Blue Arrow */
+.btn-suzuki-white-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background-color: #ffffff;
+  color: var(--color-ink-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 6px 6px 6px 18px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-studio),
+    background-color var(--duration-fast) var(--ease-studio);
+}
+
+.btn-suzuki-white-pill:hover {
+  background-color: #f8fafc;
+  transform: translateY(-1px);
+}
+
+@layer components {
+/* Inputs & Global Custom Selects (Right 14px Chevron) */
+.field-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-studio-canvas);
+  color: var(--color-ink-primary);
+  font-size: 0.9375rem;
+  border: 1px solid var(--color-border-hairline);
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.field-input::placeholder {
+  color: #7c8492;
+}
+
+.field-input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--color-suzuki-blue);
+}
+
+select.field-input {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 42px;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234F5663' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+}
+
+.field-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-studio-canvas);
+  color: var(--color-ink-primary);
+  font-size: 0.9375rem;
+  border: 1px solid var(--color-border-hairline);
+  resize: vertical;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.field-textarea:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--color-suzuki-blue);
+}
+}
+
+/* Transitions */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 220ms var(--ease-studio);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
