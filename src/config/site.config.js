@@ -13,8 +13,8 @@ export const siteConfig = {
   aboutSummary:
     'JAECOO Surabaya berkomitmen menghadirkan pengalaman kepemilikan kendaraan modern yang tenang, transparan, dan berkelas—mulai dari konsultasi unit, simulasi kredit, hingga layanan purna jual bergaransi resmi.',
   contact: {
-    phoneDisplay: '0813 5945 5511',
-    whatsappNumber: '6281359455511',
+    phoneDisplay: '0800-0000-0000',
+    whatsappNumber: '628000000000',
     email: 'sales@jaecoosurabayajatim.com',
     address:
       'Jl. Sulawesi No. 33–37, Kelurahan Gubeng, Kecamatan Gubeng, Kota Surabaya, Jawa Timur 60281',

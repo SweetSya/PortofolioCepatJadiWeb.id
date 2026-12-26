@@ -139,7 +139,7 @@ function resetForm() {
             v-model="form.phone"
             type="tel"
             required
-            placeholder="cth. 0812 3456 7890"
+            placeholder="cth. 0800-0000-0000"
             class="field-input"
           />
         </div>
