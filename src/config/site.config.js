@@ -11,8 +11,8 @@ export const siteConfig = {
   consultant: {
     name: 'Suzuki Sales Consultant',
     role: 'Authorized Sales Executive — Suzuki Ketapang',
-    phoneDisplay: '0812 5600 8899',
-    whatsappNumber: '6281256008899',
+    phoneDisplay: '0800-0000-0000',
+    whatsappNumber: '628000000000',
     email: 'sales@suzukiketapang.id',
   },
   showroom: {

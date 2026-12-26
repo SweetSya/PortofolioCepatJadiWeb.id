@@ -124,7 +124,7 @@ function handleSend() {
                       v-model="form.phone"
                       type="tel"
                       required
-                      placeholder="0812 xxxx xxxx"
+                      placeholder="0800-0000-0000"
                       class="field-input"
                     />
                   </div>
