@@ -118,7 +118,7 @@ function handleSubmit() {
             </div>
             <div>
               <label for="bs-phone" class="type-label mb-1.5 block text-[#4B5563]">Nomor WhatsApp</label>
-              <input id="bs-phone" v-model="form.phone" type="tel" required placeholder="0811 9622 966" class="field-input" />
+              <input id="bs-phone" v-model="form.phone" type="tel" required placeholder="0800-0000-0000" class="field-input" />
             </div>
           </div>
 

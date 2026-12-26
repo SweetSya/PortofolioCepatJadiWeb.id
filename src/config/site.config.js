@@ -11,8 +11,8 @@ export const siteConfig = {
   heroHeadlineLine2: 'Build Your Dreams.',
   heroSubline: 'Dealer Resmi BYD Jakarta — Sales, Service & Spare Part untuk Jakarta dan Jabodetabek',
   contact: {
-    phoneDisplay: '0811 9622 966',
-    whatsappNumber: '628119622966',
+    phoneDisplay: '0800-0000-0000',
+    whatsappNumber: '628000000000',
     email: 'info@byd-jakarta.co.id',
     servicePortalUrl: '/booking-servis',
     hqAddress: 'Jl. Samanhudi No. 45, Pasar Baru, Sawah Besar, Jakarta Pusat 10710',

@@ -147,7 +147,7 @@ function handleSubmit() {
             v-model="form.phone"
             type="tel"
             required
-            placeholder="cth. 0811 9622 966"
+            placeholder="cth. 0800-0000-0000"
             class="field-input"
           />
         </div>
