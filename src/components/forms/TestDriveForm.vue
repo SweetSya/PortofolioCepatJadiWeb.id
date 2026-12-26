@@ -150,7 +150,7 @@ function handleSubmit() {
             v-model="form.phone"
             type="tel"
             required
-            placeholder="0812 8000 8899"
+            placeholder="0800-0000-0000"
             class="field-input"
           />
         </div>

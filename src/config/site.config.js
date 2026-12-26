@@ -11,8 +11,8 @@ export const siteConfig = {
   consultant: {
     name: 'BMW Business Consultant',
     role: 'Authorized Sales Representative — BMW Jakarta',
-    phoneDisplay: '0812 8000 8899',
-    whatsappNumber: '6281280008899',
+    phoneDisplay: '0800-0000-0000',
+    whatsappNumber: '628000000000',
     email: 'sales@bmwjakarta.co.id',
   },
   showroom: {
