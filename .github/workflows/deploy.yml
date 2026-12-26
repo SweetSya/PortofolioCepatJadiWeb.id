@@ -27,8 +27,6 @@ jobs:
         run: npm ci || npm install
 
       - name: Build production bundle
-        env:
-          VITE_BASE_PATH: /${{ env.FOLDER_NAME }}/
         run: npm run build
 
       - name: Setup SSH key
